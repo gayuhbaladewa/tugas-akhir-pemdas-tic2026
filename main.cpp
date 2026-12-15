@@ -65,6 +65,59 @@ int main(){
 
         case 4:
             // function update status pesanan
+            void ubahStatus(Laundry *pesanan)
+{
+    cout << "\nNama pelanggan : " << pesanan->nama << endl;
+    cout << "Status sekarang: " << pesanan->status << endl;
+
+    cout << "\n1. Diproses\n";
+    cout << "2. Selesai\n";
+    cout << "Pilih status baru: ";
+
+    int pilihan;
+    cin >> pilihan;
+
+    if (pilihan == 1)
+    {
+        pesanan->status = "Diproses";
+        cout << "Status berhasil diubah menjadi Diproses!\n";
+    }
+    else if (pilihan == 2)
+    {
+        pesanan->status = "Selesai";
+        cout << "Status berhasil diubah menjadi Selesai!\n";
+    }
+    else
+    {
+        cout << "Pilihan tidak valid!\n";
+    }
+}
+
+void updateStatus()
+{
+    int id;
+    bool ditemukan = false;
+
+    cout << "\n=== UPDATE STATUS ===\n";
+    cout << "Masukkan ID pesanan: ";
+    cin >> id;
+
+    for (int i = 0; i < jumlahLaundry; i++)
+    {
+        if (daftarLaundry[i].id == id)
+        {
+            ubahStatus(&daftarLaundry[i]);
+
+            ditemukan = true;
+            break;
+        }
+    }
+
+    if (!ditemukan)
+    {
+        cout << "Pesanan tidak ditemukan.\n";
+    }
+}
             break;
 
         case 5:
