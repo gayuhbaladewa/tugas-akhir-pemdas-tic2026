@@ -94,6 +94,7 @@ int main(){
 }
 
 void updateStatus()
+
 {
     int id;
     bool ditemukan = false;
@@ -118,6 +119,56 @@ void updateStatus()
         cout << "Pesanan tidak ditemukan.\n";
     }
 }
+
+// ======================================
+// FUNCTION: MENGHITUNG PENDAPATAN (REKURSIF)
+// ======================================
+int hitungPendapatan(int indeks)
+{
+    if (indeks == jumlahLaundry)
+    {
+        return 0;
+    }
+
+    int biaya = 0;
+
+    if (daftarLaundry[indeks].status == "Selesai")
+    {
+        biaya = daftarLaundry[indeks].biaya;
+    }
+
+    return biaya + hitungPendapatan(indeks + 1);
+}
+
+// ======================================
+// FUNCTION: LAPORAN PENDAPATAN
+// ======================================
+void laporanPendapatan()
+{
+    int selesai = 0;
+    int diproses = 0;
+
+    for (int i = 0; i < jumlahLaundry; i++)
+    {
+        if (daftarLaundry[i].status == "Selesai")
+        {
+            selesai++;
+        }
+        else
+        {
+            diproses++;
+        }
+    }
+
+    int total = hitungPendapatan(0);
+
+    cout << "\n=== LAPORAN LAUNDRY ===\n";
+    cout << "Total pesanan    : " << jumlahLaundry << endl;
+    cout << "Pesanan selesai  : " << selesai << endl;
+    cout << "Pesanan diproses : " << diproses << endl;
+    cout << "Pendapatan       : Rp" << total << endl;
+}
+
             break;
 
         case 5:
