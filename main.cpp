@@ -23,7 +23,54 @@ Laundry daftarLaundry[MAX_LAUNDRY];
 int jumlahLaundry = 0;
 
 
+// ======================================
+// FUNCTION: MENGHITUNG PENDAPATAN (REKURSIF)
+// ======================================
+int hitungPendapatan(int indeks)
+{
+    if (indeks == jumlahLaundry)
+    {
+        return 0;
+    }
 
+    int biaya = 0;
+
+    if (daftarLaundry[indeks].status == "Selesai")
+    {
+        biaya = daftarLaundry[indeks].biaya;
+    }
+
+    return biaya + hitungPendapatan(indeks + 1);
+}
+
+// ======================================
+// FUNCTION: LAPORAN PENDAPATAN
+// ======================================
+void laporanPendapatan()
+{
+    int selesai = 0;
+    int diproses = 0;
+
+    for (int i = 0; i < jumlahLaundry; i++)
+    {
+        if (daftarLaundry[i].status == "Selesai")
+        {
+            selesai++;
+        }
+        else
+        {
+            diproses++;
+        }
+    }
+
+    int total = hitungPendapatan(0);
+
+    cout << "\n=== LAPORAN LAUNDRY ===\n";
+    cout << "Total pesanan    : " << jumlahLaundry << endl;
+    cout << "Pesanan selesai  : " << selesai << endl;
+    cout << "Pesanan diproses : " << diproses << endl;
+    cout << "Pendapatan       : Rp" << total << endl;
+}
 
 // ======================================
 // MAIN PROGRAM
@@ -64,8 +111,8 @@ int main(){
             break;
 
         case 4:
-            // function update status pesanan
-            void ubahStatus(Laundry *pesanan)
+            laporanPendapatan();
+            break;
 {
     cout << "\nNama pelanggan : " << pesanan->nama << endl;
     cout << "Status sekarang: " << pesanan->status << endl;
@@ -120,54 +167,6 @@ void updateStatus()
     }
 }
 
-// ======================================
-// FUNCTION: MENGHITUNG PENDAPATAN (REKURSIF)
-// ======================================
-int hitungPendapatan(int indeks)
-{
-    if (indeks == jumlahLaundry)
-    {
-        return 0;
-    }
-
-    int biaya = 0;
-
-    if (daftarLaundry[indeks].status == "Selesai")
-    {
-        biaya = daftarLaundry[indeks].biaya;
-    }
-
-    return biaya + hitungPendapatan(indeks + 1);
-}
-
-// ======================================
-// FUNCTION: LAPORAN PENDAPATAN
-// ======================================
-void laporanPendapatan()
-{
-    int selesai = 0;
-    int diproses = 0;
-
-    for (int i = 0; i < jumlahLaundry; i++)
-    {
-        if (daftarLaundry[i].status == "Selesai")
-        {
-            selesai++;
-        }
-        else
-        {
-            diproses++;
-        }
-    }
-
-    int total = hitungPendapatan(0);
-
-    cout << "\n=== LAPORAN LAUNDRY ===\n";
-    cout << "Total pesanan    : " << jumlahLaundry << endl;
-    cout << "Pesanan selesai  : " << selesai << endl;
-    cout << "Pesanan diproses : " << diproses << endl;
-    cout << "Pendapatan       : Rp" << total << endl;
-}
 
             break;
 
