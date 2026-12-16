@@ -111,7 +111,7 @@ int main(){
             break;
 
         case 4:
-            laporanPendapatan();
+            
             break;
 {
     cout << "\nNama pelanggan : " << pesanan->nama << endl;
@@ -171,7 +171,7 @@ void updateStatus()
             break;
 
         case 5:
-            //function laporan pendapatan
+            laporanPendapatan();
             break;
 
         case 6:
